@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100f1b">
+  <meta name="description" content="用照片、音乐和一封信记录相伴的日子。">
+  <title>我们把日子攒成星光</title>
+  <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <main id="keepsake" data-scene="heart">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="glass pair" data-ui aria-label="小狗和小猪"><span>🐕</span><b>♥</b><span>🐖</span></div>
+      <div class="glass counter" data-ui>
+        <h1>我们把日子攒成星光</h1>
+        <time id="elapsed" aria-label="相伴时间"><span><b>66</b> 天</span><span><b>00</b> 时</span><span><b>00</b> 分</span><span><b>00</b> 秒</span></time>
+      </div>
+      <button id="music" class="glass music" type="button" data-ui aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 14V5l8-2v9M8 14c0 2-4 3-4 1 0-1.5 4-3 4-1zm8-2c0 2-4 3-4 1 0-1.5 4-3 4-1z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>开启音乐</span>
+      </button>
+    </header>
+    <section id="stage" aria-label="纪念相册">
+      <div class="stage-light" aria-hidden="true"></div>
+      <div id="cards"></div>
+      <article id="letter" data-ui hidden>
+        <span id="letter-art" class="letter-art" aria-hidden="true"></span>
+        <h2></h2>
+        <div id="letter-body"></div>
+        <p id="signature"></p>
+      </article>
+    </section>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div id="preview-shade" aria-hidden="true"></div>
+    <div id="preview" aria-label="照片预览" data-ui hidden>
+      <div class="face"></div>
+      <canvas id="reveal" aria-hidden="true"></canvas>
+    </div>
+    <section class="sound" aria-label="音乐与歌词" data-ui>
+      <div id="terrain" class="terrain" aria-hidden="true"><canvas></canvas></div>
+      <div class="lyrics">
+        <p id="lyric-before" class="lyric-adjacent"></p>
+        <p id="lyric-now">我们把日子攒成星光</p>
+        <p id="lyric-after" class="lyric-adjacent"></p>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="chapter">
+        <div id="steps" aria-hidden="true"></div>
+        <p id="chapter-name" aria-live="polite">双爱心</p>
+      </div>
+      <p id="hint">点击空白处，继续</p>
+    </footer>
+    <audio id="player" preload="none" playsinline></audio>
+  </main>
+</body>
+</html>
